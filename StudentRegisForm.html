@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration</title>
+
+<style>
+    header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 25px;
+    }
+
+    input[type="text"] {
+        width: 50%;
+        padding: 8px;
+        margin: 5px 0 10px 0;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 10px 15px;
+        background-color: #093eff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background-color: #072ecc;
+    }
+
+    .error {
+        color: red;
+        font-size: 14px;
+    }
+
+    .success {
+        color: green;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Student Registration</h2>
+    <p>Enter your data</p>
+</header>
+
+<form id="studentForm">
+
+    <p>
+        <label>Student Name:</label><br>
+        <input type="text" id="studentName">
+        <span id="nameError" class="error"></span>
+    </p>
+
+    <p>
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br>
+        <span id="genderError" class="error"></span>
+    </p>
+
+    <p>
+        <label>Expertise:</label><br>
+        <input type="radio" name="expertise" value="Front End"> Front End
+        <input type="radio" name="expertise" value="Back End"> Back End
+        <input type="radio" name="expertise" value="Full Stack"> Full Stack
+        <br>
+        <span id="expertiseError" class="error"></span>
+    </p>
+
+    <p>
+        <label>Father's Name:</label><br>
+        <input type="text" id="fatherName">
+        <span id="fatherError" class="error"></span>
+    </p>
+
+    <p>
+        <label>Mother's Name:</label><br>
+        <input type="text" id="motherName">
+        <span id="motherError" class="error"></span>
+    </p>
+
+    <button type="submit">Submit</button>
+</form>
+
+<p id="output"></p>
+
+<script>
+const form = document.getElementById("studentForm");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("studentName").value.trim();
+    const gender = document.querySelector('input[name="gender"]:checked');
+    const expertise = document.querySelector('input[name="expertise"]:checked');
+    const father = document.getElementById("fatherName").value.trim();
+    const mother = document.getElementById("motherName").value.trim();
+
+    // reset error
+    document.getElementById("nameError").innerText = "";
+    document.getElementById("genderError").innerText = "";
+    document.getElementById("expertiseError").innerText = "";
+    document.getElementById("fatherError").innerText = "";
+    document.getElementById("motherError").innerText = "";
+    document.getElementById("output").innerHTML = "";
+
+    let isValid = true;
+
+    if (name === "") {
+        document.getElementById("nameError").innerText = "Name is required.";
+        isValid = false;
+    }
+
+    if (!gender) {
+        document.getElementById("genderError").innerText = "Please select gender.";
+        isValid = false;
+    }
+
+    if (!expertise) {
+        document.getElementById("expertiseError").innerText = "Please select expertise.";
+        isValid = false;
+    }
+
+    if (father === "") {
+        document.getElementById("fatherError").innerText = "Father's name is required.";
+        isValid = false;
+    }
+
+    if (mother === "") {
+        document.getElementById("motherError").innerText = "Mother's name is required.";
+        isValid = false;
+    }
+
+    if (isValid) {
+        document.getElementById("output").innerHTML =
+        `<span class="success">
+            Registration Successful! <br><br>
+            Name: ${name} <br>
+            Gender: ${gender.value} <br>
+            Expertise: ${expertise.value} <br>
+            Father: ${father} <br>
+            Mother: ${mother}
+        </span>`;
+    }
+});
+</script>
+
+</body>
+</html>
